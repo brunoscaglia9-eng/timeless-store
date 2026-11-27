@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeless Store</title>
+<meta name="description" content="Timeless: streetwear seleccionado. Remeras, buzos, camperas, gorras y calzado.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="announce">
+  <div class="announce-track">
+    <span>ENVÍOS A TODO EL PAÍS</span><span>✦</span>
+    <span>3 CUOTAS SIN INTERÉS</span><span>✦</span>
+    <span>10% OFF PAGANDO POR TRANSFERENCIA</span><span>✦</span>
+    <span>STOCK LIMITADO — PIEZAS ÚNICAS</span><span>✦</span>
+    <span>ENVÍOS A TODO EL PAÍS</span><span>✦</span>
+    <span>3 CUOTAS SIN INTERÉS</span><span>✦</span>
+    <span>10% OFF PAGANDO POR TRANSFERENCIA</span><span>✦</span>
+    <span>STOCK LIMITADO — PIEZAS ÚNICAS</span><span>✦</span>
+  </div>
+</div>
+
+<header class="nav">
+  <a href="#top" class="brand" aria-label="Timeless inicio">
+    <img src="img/logo-white.png" alt="" class="brand-mark">
+    <span class="brand-word">TIMELESS</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#shop">Tienda</a>
+    <a href="#drop">Drop</a>
+    <a href="#about">Nosotros</a>
+  </nav>
+  <button class="cart-btn" id="cartOpen" aria-label="Abrir carrito">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 7Z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+    <span>Carrito</span>
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media">
+      <img src="img/img_3716.jpg" alt="Buzo Sp5der negro" class="hero-img a">
+      <img src="img/img_3877.jpg" alt="Gorra negra con cruces" class="hero-img b">
+      <img src="img/img_3761.jpg" alt="Remera Emotion negra" class="hero-img c">
+    </div>
+    <div class="hero-copy">
+      <img src="img/logo-white.png" alt="Logo Timeless" class="hero-logo">
+      <p class="eyebrow">Colección 001 — Invierno / Verano</p>
+      <h1>Ropa que no<br><em>pasa de moda.</em></h1>
+      <p class="lead">Piezas seleccionadas una por una. Streetwear de las marcas que importan, en stock y listas para salir.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-light">Ver la tienda</a>
+        <a href="#drop" class="btn btn-ghost">Último drop →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands" aria-label="Marcas">
+    <span>CHROME HEARTS</span><span>SP5DER</span><span>CORTEIZ</span><span>BASTARD</span><span>JORDAN</span><span>CARHARTT</span><span>ADIDAS</span><span>RALPH LAUREN</span>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Tienda</p>
+        <h2>Todo el stock</h2>
+      </div>
+      <div class="filters" id="filters" role="tablist"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="drop" id="drop">
+    <div class="drop-img"><img src="img/img_3874.jpg" alt="Jordan 4 negras en su caja"></div>
+    <div class="drop-copy">
+      <p class="eyebrow">Drop de la semana</p>
+      <h2>Jordan 4<br><em>All Black</em></h2>
+      <p>Un solo par. Talle 42. Caja original. Cuando se va, se fue.</p>
+      <p class="drop-price" id="dropPrice"></p>
+      <button class="btn btn-light" data-open="jordan-4-black">Ver detalle</button>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <img src="img/logo-white.png" alt="" class="about-mark">
+    <div>
+      <p class="eyebrow">Nosotros</p>
+      <h2>Timeless es lo que queda<br>cuando pasa la moda.</h2>
+      <p>Arrancamos buscando las prendas que nosotros mismos queríamos usar. Hoy seleccionamos cada pieza a mano: la revisamos, la fotografiamos y te la mandamos a tu casa. Sin vueltas.</p>
+      <ul class="perks">
+        <li><strong>Envíos</strong> a todo el país en 24–72 h</li>
+        <li><strong>Cambios</strong> dentro de los 15 días</li>
+        <li><strong>Pagos</strong> con transferencia, tarjeta o efectivo</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="img/logo-white.png" alt="">
+    <span>TIMELESS</span>
+  </div>
+  <p>© 2026 Timeless. Todos los precios en pesos argentinos.</p>
+  <div class="footer-links">
+    <a href="#shop">Tienda</a><a href="#about">Nosotros</a><a href="#top">Arriba ↑</a>
+  </div>
+</footer>
+
+<!-- Product modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="icon-btn modal-close" data-close aria-label="Cerrar">✕</button>
+    <div class="modal-gallery">
+      <img id="mImg" alt="">
+      <div class="thumbs" id="mThumbs"></div>
+    </div>
+    <div class="modal-info">
+      <p class="eyebrow" id="mBrand"></p>
+      <h3 id="mTitle"></h3>
+      <p class="m-price" id="mPrice"></p>
+      <p class="m-install" id="mInstall"></p>
+      <p class="m-desc" id="mDesc"></p>
+      <p class="label">Talle</p>
+      <div class="sizes" id="mSizes"></div>
+      <button class="btn btn-light btn-block" id="mAdd">Agregar al carrito</button>
+      <ul class="m-notes">
+        <li>Envío gratis en compras desde $120.000</li>
+        <li>Cambio de talle sin costo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-cart></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Carrito">
+    <div class="drawer-head">
+      <h3>Tu carrito</h3>
+      <button class="icon-btn" data-close-cart aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="ship-bar"><div class="ship-fill" id="shipFill"></div></div>
+      <p class="ship-msg" id="shipMsg"></p>
+      <div class="row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+      <div class="row muted"><span>Con transferencia (10% OFF)</span><span id="cartTransfer">$0</span></div>
+      <a class="btn btn-light btn-block" id="checkout" href="https://wa.me/5493406649403" target="_blank" rel="noopener">Finalizar compra por WhatsApp</a>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
