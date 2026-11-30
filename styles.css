@@ -195,3 +195,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .brand-word{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Datos del comprador en el carrito (registro automático del pedido) */
+.co-form{display:grid;gap:8px;margin-bottom:4px}
+.co-form input[type=text],.co-form input[type=tel],.co-form input[type=email]{width:100%;background:transparent;border:1px solid var(--line);color:var(--ink);padding:11px 12px;border-radius:var(--radius);font:inherit;font-size:13px}
+.co-form input::placeholder{color:var(--muted)}
+.co-form input:focus{outline:none;border-color:var(--ink)}
+.co-entrega{display:flex;gap:8px}
+.co-entrega label{flex:1;cursor:pointer}
+.co-entrega input{position:absolute;opacity:0;pointer-events:none}
+.co-entrega span{display:block;text-align:center;padding:9px;border:1px solid var(--line);border-radius:var(--radius);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.co-entrega input:checked + span{border-color:var(--ink);color:var(--ink)}
+.co-entrega input:focus-visible + span{outline:2px solid var(--accent)}
+.co-form .trampa{position:absolute;left:-9999px;width:1px;height:1px}

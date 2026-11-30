@@ -173,9 +173,12 @@ function renderCart() {
   co.setAttribute("aria-disabled", String(!cart.length));
   co.href = cart.length ? "https://wa.me/5493406649403?text=" + encodeURIComponent(orderMessage()) : "https://wa.me/5493406649403";
 }
-function orderMessage() {
-  const lines = cart.map((l) => { const p = byId(l.id); return `• ${p.brand} ${p.name} (${l.size}) x${l.qty} — ${money(p.price * l.qty)}`; });
-  return `Hola Timeless! Quiero hacer este pedido:\n${lines.join("\n")}\n\nTotal: ${money(subtotal())}`;
+function orderLines() {
+  return cart.map((l) => { const p = byId(l.id); return `• ${p.brand} ${p.name} (${l.size}) x${l.qty} — ${money(p.price * l.qty)}`; });
+}
+function orderMessage(cliente) {
+  const quien = cliente ? `Soy ${cliente.nombre} (${cliente.entrega}). ` : "";
+  return `Hola Timeless! ${quien}Quiero hacer este pedido:\n${orderLines().join("\n")}\n\nTotal: ${money(subtotal())}`;
 }
 $("#cartItems").addEventListener("click", (e) => {
   const q = e.target.closest("[data-q]");
@@ -188,8 +191,44 @@ function closeCart() { drawer.classList.remove("open"); drawer.setAttribute("ari
 $("#cartOpen").addEventListener("click", openCart);
 drawer.addEventListener("click", (e) => { if (e.target.closest("[data-close-cart]")) closeCart(); });
 
+// ---------- Checkout: registra el pedido y abre WhatsApp ----------
+// URL de la aplicación web de Google Apps Script (termina en /exec).
+// Vacía = no se registra nada y solo se abre WhatsApp, como antes.
+let URL_AUTOMATIZACION = "https://script.google.com/macros/s/AKfycbwyiy6sYwBUHRDud7qNrhcFhx-9EXHFUKtowVoEbpZjW-duU9avmydRb67yfyjCRxo/exec";
+
+const coForm = $("#coForm");
+function datosCliente() {
+  const f = new FormData(coForm);
+  return {
+    nombre: String(f.get("nombre") || "").trim(),
+    telefono: String(f.get("telefono") || "").trim(),
+    email: String(f.get("email") || "").trim(),
+    entrega: String(f.get("entrega") || "Envío"),
+    sitio_web: String(f.get("sitio_web") || ""),
+  };
+}
+function registrarPedido(cliente) {
+  if (!URL_AUTOMATIZACION) return;
+  const datos = new URLSearchParams({
+    ...cliente,
+    detalle: orderLines().join("\n"),
+    total: String(subtotal()),
+  });
+  // sendBeacon se envía aunque se abra WhatsApp enseguida y no lo frena el bloqueador de pop-ups.
+  const enviado = navigator.sendBeacon && navigator.sendBeacon(URL_AUTOMATIZACION, datos);
+  if (!enviado) fetch(URL_AUTOMATIZACION, { method: "POST", mode: "no-cors", keepalive: true, body: datos }).catch(() => {});
+}
 $("#checkout").addEventListener("click", (e) => {
   if (!cart.length) { e.preventDefault(); return; }
+  if (!coForm.checkValidity()) {
+    e.preventDefault();
+    coForm.reportValidity();
+    toast("Completá tu nombre y WhatsApp para seguir");
+    return;
+  }
+  const cliente = datosCliente();
+  registrarPedido(cliente);
+  e.currentTarget.href = "https://wa.me/5493406649403?text=" + encodeURIComponent(orderMessage(cliente));
   toast("Abrimos WhatsApp con tu pedido");
 });
 

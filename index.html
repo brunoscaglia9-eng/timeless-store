@@ -151,6 +151,17 @@
       <p class="ship-msg" id="shipMsg"></p>
       <div class="row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
       <div class="row muted"><span>Con transferencia (10% OFF)</span><span id="cartTransfer">$0</span></div>
+      <form class="co-form" id="coForm" novalidate>
+        <input type="text" name="nombre" placeholder="Nombre y apellido" required maxlength="80" autocomplete="name" aria-label="Nombre y apellido">
+        <input type="tel" name="telefono" placeholder="WhatsApp / teléfono" required maxlength="30" autocomplete="tel" aria-label="WhatsApp o teléfono">
+        <input type="email" name="email" placeholder="Email (opcional, te mandamos la confirmación)" maxlength="120" autocomplete="email" aria-label="Email">
+        <div class="co-entrega" role="radiogroup" aria-label="Forma de entrega">
+          <label><input type="radio" name="entrega" value="Envío" checked><span>Envío</span></label>
+          <label><input type="radio" name="entrega" value="Retiro"><span>Retiro</span></label>
+        </div>
+        <!-- Trampa anti-spam: invisible para personas -->
+        <input type="text" name="sitio_web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </form>
       <a class="btn btn-light btn-block" id="checkout" href="https://wa.me/5493406649403" target="_blank" rel="noopener">Finalizar compra por WhatsApp</a>
     </div>
   </div>
